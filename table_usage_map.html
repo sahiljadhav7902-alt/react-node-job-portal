@@ -1,0 +1,230 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.wrap{padding:12px 0}
+.section{margin-bottom:24px}
+.sec-title{font-size:13px;font-weight:500;color:var(--color-text-secondary);letter-spacing:.05em;text-transform:uppercase;margin-bottom:10px;padding-bottom:6px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.feature-row{display:grid;grid-template-columns:180px 1fr;gap:0;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);margin-bottom:8px;overflow:hidden}
+.feat-label{padding:12px 14px;background:var(--color-background-secondary);border-right:0.5px solid var(--color-border-tertiary);display:flex;flex-direction:column;justify-content:center}
+.feat-name{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:3px}
+.feat-who{font-size:11px;color:var(--color-text-tertiary)}
+.feat-tables{padding:10px 12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--color-background-primary)}
+.tbl{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:3px 9px;border-radius:12px;border:0.5px solid;font-family:var(--font-mono)}
+.tbl.core{background:#EEEDFE;border-color:#AFA9EC;color:#3C3489}
+.tbl.join{background:#E1F5EE;border-color:#5DCAA5;color:#085041}
+.tbl.ref{background:#FAEEDA;border-color:#EF9F27;color:#633806}
+.tbl.auth{background:#E6F1FB;border-color:#85B7EB;color:#0C447C}
+.tbl.verify{background:#FAECE7;border-color:#F0997B;color:#712B13}
+.op{font-size:11px;color:var(--color-text-tertiary);font-family:var(--font-sans);padding:3px 4px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.leg-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--color-text-secondary)}
+.leg-dot{width:10px;height:10px;border-radius:3px}
+.dot-core{background:#EEEDFE;border:0.5px solid #AFA9EC}
+.dot-join{background:#E1F5EE;border:0.5px solid #5DCAA5}
+.dot-ref{background:#FAEEDA;border:0.5px solid #EF9F27}
+.dot-auth{background:#E6F1FB;border:0.5px solid #85B7EB}
+.dot-verify{background:#FAECE7;border:0.5px solid #F0997B}
+</style>
+
+<div class="wrap">
+
+<div class="legend">
+  <div class="leg-item"><div class="leg-dot dot-core"></div>core table</div>
+  <div class="leg-item"><div class="leg-dot dot-join"></div>junction / skill</div>
+  <div class="leg-item"><div class="leg-dot dot-ref"></div>category / reference</div>
+  <div class="leg-item"><div class="leg-dot dot-auth"></div>auth / user</div>
+  <div class="leg-item"><div class="leg-dot dot-verify"></div>verification</div>
+</div>
+
+<div class="section">
+  <div class="sec-title">Registration &amp; login</div>
+
+  <div class="feature-row">
+    <div class="feat-label"><div class="feat-name">Sign up</div><div class="feat-who">all roles</div></div>
+    <div class="feat-tables">
+      <span class="tbl auth">users</span><span class="op">INSERT</span>
+      <span class="tbl auth">user_profile</span><span class="op">INSERT</span>
+    </div>
+  </div>
+
+  <div class="feature-row">
+    <div class="feat-label"><div class="feat-name">Login</div><div class="feat-who">all roles</div></div>
+    <div class="feat-tables">
+      <span class="tbl auth">users</span><span class="op">SELECT + verify password</span>
+    </div>
+  </div>
+
+  <div class="feature-row">
+    <div class="feat-label"><div class="feat-name">View / edit profile</div><div class="feat-who">candidate</div></div>
+    <div class="feat-tables">
+      <span class="tbl auth">users</span>
+      <span class="tbl auth">user_profile</span>
+      <span class="tbl join">candidate_skills</span>
+      <span class="tbl join">skills</span>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="sec-title">Candidate features</div>
+
+  <div class="feature-row">
+    <div class="feat-label"><div class="feat-name">Upload documents</div><div class="feat-who">candidate</div></div>
+    <div class="feat-tables">
+      <span class="tbl core">candidate_documents</span><span class="op">INSERT</span>
+      <span class="tbl verify">document_verification</span><span class="op">INSERT (pending)</span>
+    </div>
+  </div>
+
+  <div class="feature-row">
+    <div class="feat-label"><div class="feat-name">Search jobs</div><div class="feat-who">candidate</div></div>
+    <div class="feat-tables">
+      <span class="tbl core">jobs</span>
+      <span class="tbl join">job_skills</span>
+      <span class="tbl join">skills</span>
+      <span class="tbl ref">job_categories</span>
+      <span class="tbl core">company</span>
+    </div>
+  </div>
+
+  <div class="feature-row">
+    <div class="feat-label"><div class="feat-name">Skill match %</div><div class="feat-who">candidate</div></div>
+    <div class="feat-tables">
+      <span class="tbl join">candidate_skills</span><span class="op">JOIN</span>
+      <span class="tbl join">job_skills</span><span class="op">COUNT overlap</span>
+    </div>
+  </div>
+
+  <div class="feature-row">
+    <div class="feat-label"><div class="feat-name">Apply to job</div><div class="feat-who">candidate</div></div>
+    <div class="feat-tables">
+      <span class="tbl core">applications</span><span class="op">INSERT</span>
+      <span class="tbl core">candidate_documents</span><span class="op">attach resume</span>
+    </div>
+  </div>
+
+  <div class="feature-row">
+    <div class="feat-label"><div class="feat-name">Track applications</div><div class="feat-who">candidate</div></div>
+    <div class="feat-tables">
+      <span class="tbl core">applications</span>
+      <span class="tbl core">jobs</span>
+      <span class="tbl core">company</span>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="sec-title">Recruiter features</div>
+
+  <div class="feature-row">
+    <div class="feat-label"><div class="feat-name">Register company</div><div class="feat-who">recruiter</div></div>
+    <div class="feat-tables">
+      <span class="tbl core">company</span><span class="op">INSERT</span>
+      <span class="tbl verify">company_verification</span><span class="op">INSERT (pending)</span>
+    </div>
+  </div>
+
+  <div class="feature-row">
+    <div class="feat-label"><div class="feat-name">Post a job</div><div class="feat-who">recruiter</div></div>
+    <div class="feat-tables">
+      <span class="tbl core">jobs</span><span class="op">INSERT</span>
+      <span class="tbl join">job_skills</span><span class="op">INSERT skills</span>
+      <span class="tbl ref">job_categories</span>
+      <span class="tbl core">company</span>
+    </div>
+  </div>
+
+  <div class="feature-row">
+    <div class="feat-label"><div class="feat-name">Search candidates</div><div class="feat-who">recruiter</div></div>
+    <div class="feat-tables">
+      <span class="tbl auth">users</span>
+      <span class="tbl auth">user_profile</span>
+      <span class="tbl join">candidate_skills</span><span class="op">JOIN</span>
+      <span class="tbl join">skills</span>
+    </div>
+  </div>
+
+  <div class="feature-row">
+    <div class="feat-label"><div class="feat-name">View applicants</div><div class="feat-who">recruiter</div></div>
+    <div class="feat-tables">
+      <span class="tbl core">applications</span>
+      <span class="tbl auth">user_profile</span>
+      <span class="tbl join">candidate_skills</span>
+      <span class="tbl core">candidate_documents</span>
+    </div>
+  </div>
+
+  <div class="feature-row">
+    <div class="feat-label"><div class="feat-name">Update app status</div><div class="feat-who">recruiter</div></div>
+    <div class="feat-tables">
+      <span class="tbl core">applications</span><span class="op">UPDATE status</span>
+    </div>
+  </div>
+
+  <div class="feature-row">
+    <div class="feat-label"><div class="feat-name">Recruiter identity</div><div class="feat-who">recruiter</div></div>
+    <div class="feat-tables">
+      <span class="tbl verify">recruiter_verification</span><span class="op">INSERT docs</span>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="sec-title">Admin features</div>
+
+  <div class="feature-row">
+    <div class="feat-label"><div class="feat-name">Approve jobs</div><div class="feat-who">admin</div></div>
+    <div class="feat-tables">
+      <span class="tbl core">jobs</span><span class="op">UPDATE status → approved</span>
+      <span class="tbl auth">users</span><span class="op">approved_by FK</span>
+    </div>
+  </div>
+
+  <div class="feature-row">
+    <div class="feat-label"><div class="feat-name">Verify company</div><div class="feat-who">admin</div></div>
+    <div class="feat-tables">
+      <span class="tbl verify">company_verification</span><span class="op">UPDATE status</span>
+      <span class="tbl core">company</span>
+    </div>
+  </div>
+
+  <div class="feature-row">
+    <div class="feat-label"><div class="feat-name">Verify recruiter</div><div class="feat-who">admin</div></div>
+    <div class="feat-tables">
+      <span class="tbl verify">recruiter_verification</span><span class="op">UPDATE status</span>
+      <span class="tbl auth">users</span>
+    </div>
+  </div>
+
+  <div class="feature-row">
+    <div class="feat-label"><div class="feat-name">Verify documents</div><div class="feat-who">admin</div></div>
+    <div class="feat-tables">
+      <span class="tbl verify">document_verification</span><span class="op">UPDATE status</span>
+      <span class="tbl core">candidate_documents</span>
+    </div>
+  </div>
+
+  <div class="feature-row">
+    <div class="feat-label"><div class="feat-name">Manage skills list</div><div class="feat-who">admin</div></div>
+    <div class="feat-tables">
+      <span class="tbl join">skills</span><span class="op">INSERT / UPDATE / DELETE</span>
+    </div>
+  </div>
+
+  <div class="feature-row">
+    <div class="feat-label"><div class="feat-name">Manage categories</div><div class="feat-who">admin</div></div>
+    <div class="feat-tables">
+      <span class="tbl ref">job_categories</span><span class="op">INSERT / UPDATE / DELETE</span>
+    </div>
+  </div>
+
+  <div class="feature-row">
+    <div class="feat-label"><div class="feat-name">User management</div><div class="feat-who">admin</div></div>
+    <div class="feat-tables">
+      <span class="tbl auth">users</span><span class="op">UPDATE is_active</span>
+      <span class="tbl auth">user_profile</span>
+    </div>
+  </div>
+</div>
+
+</div>
