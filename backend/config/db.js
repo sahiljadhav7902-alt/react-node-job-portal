@@ -47,7 +47,7 @@ pool.getConnection()
   })
   .catch(err => {
     console.error('❌ MySQL connection failed:', err.message);
-    process.exit(1);
+    // process.exit(1);
   });
 
 module.exports = pool;
