@@ -14,7 +14,7 @@ import ProtectedRoute from "./component/common/ProtectedRoute.jsx";
 /* ================= ADMIN ================= */
 import AdminLayout from "./pages/admin/AdminLayout.jsx";
 import AdminDashboard from "./pages/admin/AdminDashboard.jsx";
-import AdminUser from "./pages/admin/AdminUser.jsx";
+import AdminUser from "./pages/admin/adminUser.jsx";
 import VerificationJob from "./pages/admin/VerificationJob.jsx";
 import VerificationCompany from "./pages/admin/VerificationCompany.jsx";
 import VerificationCandidate from "./pages/admin/VerificationCandidate.jsx";
