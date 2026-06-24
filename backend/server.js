@@ -33,7 +33,7 @@ app.use('/api/public', publicRoutes); // 👈 ADD THIS
 app.use('/uploads', express.static('uploads')); // 👈 VERY IMPORTANT
 
 // 🔹 SERVER
-const PORT = process.env.PORT ;
+const PORT = process.env.PORT  ;
 app.listen(PORT, () => {
   console.log(`✅ Server running on port ${PORT}`);
 });
