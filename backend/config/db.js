@@ -37,6 +37,9 @@ const pool = mysql.createPool({
   queueLimit:         0,
   timezone:           'Z',           // store/retrieve in UTC
   charset:            'utf8mb4',
+    ssl: {
+        minVersion: 'TLSv1.2'
+    }
 });
 
 // quick connectivity check at startup
